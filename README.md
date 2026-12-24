@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Webora — Website Product Demo Video Studio
+
+Automated AI-assisted product demo video production studio built from [project.md](./project.md).
+
+## Pipeline Workflow
+
+`Website → Feature Analysis → Script → Storyboard → Screen Recording → Voiceover → Render (16:9 + 9:16) → QA → Export`
+
+## Features
+
+- **Website Analysis (Playwright):** Launches a clean isolated Chromium profile, extracts live metadata, brand colours, navigation items, interactive CTAs/forms, captures desktop & mobile screenshots, populates the 11-item Inspection Checklist (Section 4.1), and documents strictly verified features (Section 4.2).
+- **Script & 6-Scene Storyboard (Section 5):** Generates Introduction, Problem, Website Overview, Main Features, How It Works, and Closing scenes grounded exclusively in verified features. Works locally out-of-the-box, with optional Gemini or OpenAI API enhancement.
+- **Automated 1920×1080 Screen Recording (Section 6):** Records clean Chromium walkthrough footage with guided cursor movement, smooth scrolling, and automatic hero thumbnail capture.
+- **Voiceover & Captions (Section 7):** Generates neural narration audio via free **Edge-TTS** (with optional OpenAI TTS / ElevenLabs) and exports timed `.srt` subtitles.
+- **FFmpeg H.264 MP4 Rendering (Section 3 & 10):** Exports 1920×1080 landscape (`16:9`) and 1080×1920 vertical (`9:16` Reels/Shorts) at 30 FPS with H.264 video, AAC audio, and branded lower-third overlays.
+- **QA Review & Deliverables (Section 9 & 10):** Interactive QA checklist across Content, Visuals, Audio, and Final Output, plus one-click downloads for all 8 deliverables.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+npx playwright install chromium
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Optional API Keys
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` if you want to enable cloud AI providers:
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `GEMINI_API_KEY` — Gemini script & storyboard generation
+- `OPENAI_API_KEY` — OpenAI script generation & OpenAI TTS
+- `ELEVENLABS_API_KEY` — ElevenLabs neural voiceover
