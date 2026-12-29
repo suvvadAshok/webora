@@ -76,6 +76,55 @@ export interface WebsiteScreenshot {
   capturedAt: string;
 }
 
+export interface ElementCutout {
+  id: string;
+  kind: "nav" | "hero" | "card" | "cta";
+  label: string;
+  relativePath: string;
+  pagePath: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface ImportantSection {
+  id: string;
+  heading: string;
+  summary: string;
+  ctaLabel?: string;
+  pagePath: string;
+  y?: number;
+  h?: number;
+  screenshotPath?: string;
+}
+
+export interface VerifiedCta {
+  label: string;
+  href?: string;
+  pagePath: string;
+  score: number;
+  x?: number;
+  y?: number;
+  w?: number;
+  h?: number;
+}
+
+export interface ShotcraftAssets {
+  homeFullPagePath?: string;
+  homeFullPageHeight?: number;
+  deviceScaleFactor?: number;
+  cutouts: ElementCutout[];
+}
+
+export type ShotcraftBgmTrack = "none" | "house-vibez" | "cat-walk" | "tonight-hiphop";
+
+export interface HyperFramesRenderOptions {
+  quality?: HyperFramesQuality;
+  enableSfx?: boolean;
+  bgmTrack?: ShotcraftBgmTrack;
+}
+
 export interface WebsiteAnalysis {
   inspectedAt?: string;
   siteName: string;
@@ -94,7 +143,10 @@ export interface WebsiteAnalysis {
   uniqueSellingPoints: string[];
   limitations: string[];
   pages?: CrawledPage[];
+  importantSections?: ImportantSection[];
+  rankedCtas?: VerifiedCta[];
   screenshots: WebsiteScreenshot[];
+  shotcraftAssets?: ShotcraftAssets;
   checklist: InspectionChecklistItem[];
 }
 

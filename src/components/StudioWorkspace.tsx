@@ -31,6 +31,7 @@ import type {
   HyperFramesQuality,
   PipelineStage,
   RenderEngine,
+  ShotcraftBgmTrack,
   StoryboardScene,
   UserBriefContext,
   VerifiedFeature,
@@ -78,6 +79,8 @@ export default function StudioWorkspace({ projectId }: { projectId: string }) {
   const [voiceApiKey, setVoiceApiKey] = useState("");
   const [renderEngine, setRenderEngine] = useState<RenderEngine>("hyperframes");
   const [renderQuality, setRenderQuality] = useState<HyperFramesQuality>("looks");
+  const [enableSfx, setEnableSfx] = useState(true);
+  const [bgmTrack, setBgmTrack] = useState<ShotcraftBgmTrack>("house-vibez");
 
   const loadProject = useCallback(async () => {
     try {
@@ -177,7 +180,7 @@ export default function StudioWorkspace({ projectId }: { projectId: string }) {
           renderEngine === "hyperframes"
             ? "Rendering animated HyperFrames 16:9 & 9:16 MP4s"
             : "Rendering 16:9 & 9:16 H.264 MP4s",
-        body: { engine: renderEngine, quality: renderQuality },
+        body: { engine: renderEngine, quality: renderQuality, enableSfx, bgmTrack },
       },
     ];
 
@@ -1140,7 +1143,7 @@ export default function StudioWorkspace({ projectId }: { projectId: string }) {
                   <h2 className="text-lg font-semibold">Video Render &amp; Export (Section 3 &amp; 7)</h2>
                   <p className="text-xs text-zinc-400 mt-0.5">
                     {renderEngine === "hyperframes"
-                      ? "HyperFrames renders 6 animated HTML/GSAP scenes (brand intro, problem card, browser-framed walkthrough, feature callouts, step tracker, CTA outro) with timed captions in 16:9 & 9:16."
+                      ? "ShotCraft-powered HyperFrames renders 6 cinematic HTML/GSAP scenes (letterpress intro + 2.5D hero spotlight, kinetic title card, 2.5D browser glide with DOF, accelerating feature deal + perimeter beam, step walkthrough, launch group-photo finale) with flash cuts, SFX & ducked BGM."
                       : "FFmpeg fast mode composites raw screen recording with static ASS overlays and voiceover audio in 16:9 & 9:16."}
                   </p>
                 </div>
@@ -1151,9 +1154,9 @@ export default function StudioWorkspace({ projectId }: { projectId: string }) {
                     runStageEndpoint(
                       "render",
                       renderEngine === "hyperframes"
-                        ? "Rendering animated HyperFrames 16:9 & 9:16 MP4s"
+                        ? "Rendering ShotCraft HyperFrames 16:9 & 9:16 MP4s"
                         : "Rendering 16:9 & 9:16 H.264 MP4s",
-                      { engine: renderEngine, quality: renderQuality }
+                      { engine: renderEngine, quality: renderQuality, enableSfx, bgmTrack }
                     )
                   }
                   className="bg-indigo-500 hover:bg-indigo-400 disabled:opacity-50 text-white text-xs font-medium px-4 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer"
@@ -1194,18 +1197,42 @@ export default function StudioWorkspace({ projectId }: { projectId: string }) {
                 </div>
 
                 {renderEngine === "hyperframes" && (
-                  <label className="flex items-center gap-2 text-xs text-zinc-400">
-                    <span>Quality:</span>
-                    <select
-                      value={renderQuality}
-                      onChange={(e) => setRenderQuality(e.target.value as HyperFramesQuality)}
-                      className="bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-100"
-                    >
-                      <option value="draft">Draft (fastest)</option>
-                      <option value="looks">Looks (balanced)</option>
-                      <option value="delivery">Delivery (highest)</option>
-                    </select>
-                  </label>
+                  <>
+                    <label className="flex items-center gap-2 text-xs text-zinc-400">
+                      <span>Quality:</span>
+                      <select
+                        value={renderQuality}
+                        onChange={(e) => setRenderQuality(e.target.value as HyperFramesQuality)}
+                        className="bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-100"
+                      >
+                        <option value="draft">Draft (fastest)</option>
+                        <option value="looks">Looks (balanced)</option>
+                        <option value="delivery">Delivery (highest)</option>
+                      </select>
+                    </label>
+                    <label className="flex items-center gap-2 text-xs text-zinc-400">
+                      <span>BGM:</span>
+                      <select
+                        value={bgmTrack}
+                        onChange={(e) => setBgmTrack(e.target.value as ShotcraftBgmTrack)}
+                        className="bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-100"
+                      >
+                        <option value="house-vibez">House Vibez (~123 BPM)</option>
+                        <option value="cat-walk">Cat Walk (~129 BPM)</option>
+                        <option value="tonight-hiphop">Tonight Hip-Hop (~103 BPM)</option>
+                        <option value="none">No BGM</option>
+                      </select>
+                    </label>
+                    <label className="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={enableSfx}
+                        onChange={(e) => setEnableSfx(e.target.checked)}
+                        className="rounded border-zinc-700 bg-zinc-950 text-indigo-500"
+                      />
+                      <span>Cinematic SFX</span>
+                    </label>
+                  </>
                 )}
 
                 {project.deliverables.renderEngine && (
